@@ -46,6 +46,27 @@
           }
         }
       }
+    },
+    "/api/analytics/activity": {
+      "get": {
+        "description": "Desktop clients through gateway; administrator JWT required. Latest 200 activity records.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Activity records"
+          },
+          "401": {
+            "description": "JWT required"
+          },
+          "403": {
+            "description": "Admin or desktop restriction"
+          }
+        }
+      }
     }
   },
   "components": {
